@@ -1,0 +1,29 @@
+name: Submit Application
+
+on:
+  workflow_dispatch:
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    env:
+      APPLICANT_NAME: Aman Chadha
+      APPLICANT_EMAIL: aman.chadha.mmi@gmail.com
+      REPOSITORY_LINK: ${{ github.server_url }}/${{ github.repository }}
+      ACTION_RUN_LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Submit application
+        env:
+          RESUME_LINK: ${{ secrets.RESUME_LINK }}
+        run: python submit.py
